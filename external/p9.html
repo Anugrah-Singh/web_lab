@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <script src = "https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>jQuery Example</title>
+    <style>
+        body{
+            font-family: Arial;
+            justify-content: center;
+            text-align: center;
+            align-items: center;
+            padding: 30px;
+            display: flex;
+        }
+
+        .container{
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+        }
+        #paragraph{
+            color: darkslategrey;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        #list {
+            margin: 20px;
+            list-style: none;
+        }
+
+        #list li {
+            background: lightgrey;
+            margin: 5px;
+            padding: 10px;
+        }
+
+        .box {
+            height: 100px;
+            width: 100px;
+            display: flex;
+            background-color: lightseagreen;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin: auto auto ;
+        }
+
+        button {
+            display: inline-block;
+            padding: 15px 20px;
+            margin: 12px;
+            border-radius: 20px;
+            background: lightseagreen;
+            color: white;
+            font-size: 16px;
+        }
+    </style>
+    <body>
+        <div id = "container">
+            <p id = "paragraph">This is a paragraph</p>
+            <ul id="list">
+                <li>list item</li>
+                <li>list item</li>
+            </ul>
+            <div id = "box" class="box">Animate me!</div>
+            <button id = "appendButton">Append Content</button>
+            <button id = "animateButton">Animate Content</button>
+        </div>
+    </body>
+
+
+    <script>
+        $(document).ready(function () {
+            $("#appendButton").click(function () {
+                $("#paragraph").append("Appended text. ");
+                $("#list").append("<li>Appended list item </li>");
+            });
+
+            $("#animateButton").click(function () {
+                
+                $('#box').stop(true, true).css({
+                    width: "100px",
+                    height: "100px",
+                    opacity: 1,
+                    backgroundColor: "lightseagreen"
+                }).animate({
+                    width: "200px",
+                    height: "200px",
+                    opacity: 0.5
+                }, 1000, function () {
+                    $(this).css("background-color", "lightseagreen");
+                });
+            });
+        });
+    </script>
+</html>
